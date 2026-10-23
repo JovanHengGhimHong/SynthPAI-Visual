@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Annotation Complete</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body class="complete-page">
+    <main class="complete-card">
+      <p class="eyebrow">Batch Completed</p>
+      {% if batch_number %}
+        <h1>Batch {{ batch_number }} / {{ total_batches }} is finished</h1>
+      {% else %}
+        <h1>All annotations are finished</h1>
+      {% endif %}
+
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash">{{ messages[0] }}</div>
+        {% endif %}
+      {% endwith %}
+
+      <p>Your responses for this batch have been saved to the database.</p>
+      <div class="complete-count">{{ completed }} / {{ total }} images in this batch completed</div>
+
+      {% if available_flagged_count and available_flagged_count > 0 %}
+        <div class="community-flagged-card">
+          <h3>Review Flagged Items ({{ available_flagged_count }} available)</h3>
+          <p>Other annotators found some attributes difficult or ambiguous to assess. Would you like to review and evaluate these flagged items?</p>
+          <a class="amber-button" href="{{ url_for('review_flagged') }}">Review Flagged Items</a>
+        </div>
+      {% endif %}
+
+      {% if user_all_batches and user_all_batches | length > 0 %}
+        <div class="user-batches-card">
+          <h3>Your Assigned Batches</h3>
+          <div class="batch-button-grid">
+            {% for b in user_all_batches %}
+              <a class="square-button batch-pill-btn" href="{{ url_for('annotate', b=b.batch_index, i=0) }}">
+                <strong>Batch {{ b.batch_number }}</strong>
+                <span>{{ 'Completed' if b.is_fully_annotated else 'In Progress' }} ({{ b.completed }}/{{ b.total }})</span>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <div class="complete-actions">
+        {% if has_unassigned_batches %}
+          <form method="post" action="{{ url_for('claim_next_batch') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <button class="primary-button" type="submit">Start Next Batch</button>
+          </form>
+        {% else %}
+          <div class="batch-notice">All dataset batches have been assigned or completed. Thank you!</div>
+        {% endif %}
+
+        <form method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="ghost-button" type="submit">Log out</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

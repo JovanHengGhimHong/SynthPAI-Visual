@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>No Batches Available</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body class="login-page">
+    <main class="login-card">
+      <h1>No batches available</h1>
+      <p>All annotation batches in the dataset are currently assigned to annotators or have already been completed.</p>
+      <form method="post" action="{{ url_for('logout') }}" style="margin-top: 1rem;">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="primary-button" type="submit">Log out</button>
+      </form>
+    </main>
+  </body>
+</html>

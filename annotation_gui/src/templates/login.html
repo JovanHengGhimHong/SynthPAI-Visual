@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SynthPAI Annotation Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script defer src="{{ url_for('static', filename='login.js') }}"></script>
+  </head>
+  <body class="login-page">
+    <main class="login-card">
+      <div class="login-top">
+        <div>
+          <h1 data-i18n="title">SynthPAI Annotation</h1>
+          <p data-i18n="subtitle">Enter a username to start an annotation session.</p>
+        </div>
+        <button class="ghost-button compact" id="login-language-toggle" type="button">中文</button>
+      </div>
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash">{{ messages[0] }}</div>
+        {% endif %}
+      {% endwith %}
+      <form method="post" action="{{ url_for('login_submit') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <label for="username" data-i18n="username">Username</label>
+        <input id="username" name="username" autocomplete="username" required minlength="2">
+        <button class="primary-button" type="submit" data-i18n="start" style="width: 100%; padding: 0.8rem; font-size: 1rem;">Start</button>
+      </form>
+    </main>
+  </body>
+</html>

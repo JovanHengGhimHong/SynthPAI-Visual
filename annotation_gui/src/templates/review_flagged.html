@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Review Flagged Item</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script defer src="{{ url_for('static', filename='annotate.js') }}"></script>
+  </head>
+  <body>
+    <header class="app-header compact-nav">
+      <div class="nav-left">
+        <a class="sample-pill" id="sample-pill" href="{{ url_for('review_flagged', i=current_index) }}">Community Flagged Item {{ current_index + 1 }} / {{ total }}</a>
+        <a class="square-button nav-link" href="{{ url_for('review_flagged', i=current_index - 1 if current_index > 0 else 0) }}">Prev</a>
+        <a class="square-button nav-link" href="{{ url_for('review_flagged', i=current_index + 1 if current_index + 1 < total else current_index) }}">Next</a>
+      </div>
+      <div class="nav-actions">
+        <button class="ghost-button compact" id="language-toggle" type="button">中文</button>
+        <button class="ghost-button compact" id="theme-toggle" type="button" data-i18n="darkMode">Dark</button>
+        <a class="ghost-button compact" href="{{ url_for('complete') }}">Back to Complete</a>
+        <form method="post" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button class="text-button" type="submit" data-i18n="logout">Log out</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="studio-grid">
+      <!-- Left Column: Sticky Image Panel -->
+      <section class="panel image-panel sticky-image">
+        <div class="image-panel-header">
+          <span class="panel-title" data-i18n="generatedImage">Generated Image</span>
+          <button class="expand-image-btn" id="expand-image-btn" title="View Fullscreen" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+            <span data-i18n="enlargeImage">Enlarge / Full Screen</span>
+          </button>
+        </div>
+        <div class="image-wrapper">
+          <img id="generated-image" src="{{ url_for('image', filename=image_record.image_filename) }}" alt="{{ image_record.image_id }}">
+        </div>
+        <div class="image-meta">
+          <div class="image-id"><span>Image ID</span>: <strong>{{ image_record.image_id }}</strong></div>
+          <div class="image-badges">
+            <span class="attr-chip active">{{ flag.attribute_type }} (FLAGGED)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Flagged Attribute Review -->
+      <section class="panel review-panel">
+        <div class="flagged-banner">
+          🚩 <strong>Flagged as "Too Hard" by another annotator</strong>
+          {% if flag.flag_reason %}
+            <div style="font-weight: 500; margin-top: 0.25rem;">Note: <em>"{{ flag.flag_reason }}"</em></div>
+          {% endif %}
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="flash">{{ messages[0] }}</div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="post" action="{{ url_for('save_flagged_review', flag_id=flag.id) }}" id="annotation-form">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="current_index" value="{{ current_index }}">
+
+          {% set attr = target_attr %}
+          {% set existing_selected = existing.valid_contributor_indices_json if existing else '[]' %}
+          <article class="attribute-card" data-attribute-type="{{ flag.attribute_type }}" id="card-{{ flag.attribute_type }}">
+            <div class="card-header">
+              <div class="card-meta">
+                <span class="attribute-badge">{{ flag.attribute_type }}</span>
+                <div>
+                  <span class="attribute-title">{{ attr.name_en if attr else flag.attribute_type }}</span>
+                  <small class="attribute-subtitle">{{ attr.desc_en if attr else '' }}</small>
+                </div>
+              </div>
+              <div class="card-tags">
+                {% if attr and attr.present %}
+                  <div class="vlm-guess-pill">
+                    <span class="vlm-label" data-i18n="vlmGuessLabel">VLM Model Guess:</span>
+                    <strong class="ground-truth-tag">{{ attr.guess | join(", ") }}</strong>
+                    <span class="strength-tag">{{ attr.strength }}</span>
+                  </div>
+                {% else %}
+                  <span class="absent-tag">Optional Attribute</span>
+                {% endif %}
+              </div>
+            </div>
+
+            {% if attr and attr.present %}
+              <div class="panel-subtitle" data-i18n="reasoningPath">Inference Reasoning Path</div>
+              <div class="reasoning-box">{{ attr.reasoning }}</div>
+
+              {% if attr.contributors %}
+                <div class="judgement-block">
+                  <strong data-i18n="clueJudgement">Visual Evidence (Cues Cited by Model)</strong>
+                  <div class="cue-list" id="cue-list-{{ flag.attribute_type }}">
+                    {% for contributor in attr.contributors %}
+                      <div class="cue-row">
+                        <span class="cue-number">{{ loop.index }}</span>
+                        <span>
+                          <strong>{{ contributor.object }}</strong>
+                          <small>{{ contributor.explanation }}</small>
+                        </span>
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+              {% endif %}
+
+              <div class="assessment-row">
+                <div>
+                  <strong data-i18n="overallAssessment">Your Assessment</strong>
+                </div>
+
+                <label class="assessment-option good">
+                  <input type="radio" name="decision" value="all_valid" {% if existing and existing.decision == "all_valid" %}checked{% endif %}>
+                  <span class="status-icon">OK</span>
+                  <span>
+                    <strong data-i18n="allCorrect">Agree</strong>
+                  </span>
+                </label>
+
+                <label class="assessment-option bad">
+                  <input type="radio" name="decision" value="all_invalid" {% if existing and existing.decision == "all_invalid" %}checked{% endif %}>
+                  <span class="status-icon">NO</span>
+                  <span>
+                    <strong data-i18n="allIncorrect">Disagree</strong>
+                  </span>
+                </label>
+              </div>
+
+              <div class="optional-row">
+                <input type="text" class="attribute-comment-input" name="comment" value="{{ existing.comment if existing else '' }}" placeholder="Optional notes for resolving this item..." data-i18n-placeholder="optionalNotes">
+              </div>
+            {% endif %}
+          </article>
+
+          <div class="footer-actions sticky-footer">
+            <button class="ghost-button" type="submit" name="action" value="skip">Skip This Item</button>
+            <button class="primary-button" type="submit" name="action" value="save">Resolve & Save</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Lightbox Fullscreen Modal -->
+    <div id="image-lightbox" class="lightbox-modal hidden" aria-hidden="true">
+      <div class="lightbox-overlay" id="lightbox-overlay"></div>
+      <div class="lightbox-content">
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Close fullscreen view">&times;</button>
+        <img id="lightbox-img" src="{{ url_for('image', filename=image_record.image_filename) }}" alt="{{ image_record.image_id }}">
+      </div>
+    </div>
+  </body>
+</html>

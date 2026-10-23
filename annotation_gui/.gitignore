@@ -1,0 +1,28 @@
+# Python/runtime artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local annotation state and exports
+data/*.sqlite3
+data/*.sqlite
+data/*export*.json
+data/*export*.jsonl
+!data/*.py
+!data/*.sh
+!data/*.ps1
+!data/*.md
+
+# Large generated image artifacts copied from the generation pipeline.
+# Keep tutorial images under src/static/images tracked.
+data/creative_prompts_gemini/
+data/images/
+
+# Local screenshots/debug artifacts
+Screenshot*.png
+mockup.png
