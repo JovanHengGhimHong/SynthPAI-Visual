@@ -13,11 +13,6 @@ This repository contains:
 
 ## Pipeline
 
-```
-personas.jsonl ──► prepare_prompts.py ──► prompts.jsonl ──► generate_images.py ──► {author}__{scene_key}.png
-                        (GPT-4o)                         (Gemini 3.1 Flash Image)
-```
-
 ### Setup
 
 Runs on Ubuntu (Linux) with Python 3.12
