@@ -9,8 +9,8 @@ if [[ -z "$API_KEY" ]]; then
     exit 1
 fi
 
-python "$SCRIPT_DIR/generate_images_gemini_nano_banana_pro.py" \
+python "$SCRIPT_DIR/generate_images.py" \
     --input "$SCRIPT_DIR/data/creative_prompts.jsonl" \
-    --output_dir "$SCRIPT_DIR/nano_banana_pro_images" \
+    --output_dir "$SCRIPT_DIR/images" \
     --api_key "$API_KEY" \
     --resume

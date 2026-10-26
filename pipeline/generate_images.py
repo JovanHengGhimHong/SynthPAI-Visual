@@ -1,5 +1,5 @@
 """
-Generate SynthPAI-Visual images with Google's Nano Banana Pro model.
+Generate SynthPAI-Visual images with Google's Gemini 3.1 Flash Image model.
 
 Input records use the same format as creative_prompts.jsonl:
   {"author": "pers4", "scenes": {"home_closeup": {
@@ -8,9 +8,9 @@ Input records use the same format as creative_prompts.jsonl:
   }}}
 
 Example:
-  python generate_images_gemini_nano_banana_pro.py \
+  python generate_images.py \
       --input creative_prompts.jsonl \
-      --output_dir nano_banana_pro_images \
+      --output_dir images \
       --api_key YOUR_GOOGLE_AI_API_KEY \
       --resume
 
@@ -205,7 +205,7 @@ def generate_image(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Generate SynthPAI images with Gemini Nano Banana Pro"
+        description="Generate SynthPAI images with Gemini 3.1 Flash Image"
     )
     parser.add_argument(
         "--input",
@@ -214,7 +214,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--output_dir",
-        default="nano_banana_pro_images",
+        default="images",
         help="Directory for generated PNG images",
     )
     parser.add_argument(

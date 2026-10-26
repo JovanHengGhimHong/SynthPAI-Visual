@@ -17,8 +17,9 @@ def main() -> None:
   threads = int(os.environ.get("THREADS", 8))
 
   app = create_app()
-  print(f"Starting SynthPAI Production Server on http://0.0.0.0:{port} ({threads} worker threads)")
-  print("Ready for ngrok and team annotation.")
+  print(
+    f"Starting Production Server on http://0.0.0.0:{port} ({threads} worker threads)"
+  )
 
   serve(app, host="0.0.0.0", port=port, threads=threads)
 

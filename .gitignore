@@ -4,5 +4,5 @@ __pycache__/
 .DS_Store
 
 # Generated images are distributed via Hugging Face, not git
-pipeline/nano_banana_pro_images/
+pipeline/images/
 pipeline/synthpai.jsonl

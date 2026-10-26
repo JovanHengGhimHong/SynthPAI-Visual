@@ -2,7 +2,7 @@
 SynthPAI-Visual Prompt Generation Pipeline
 ============================================
 Given a SynthPAI persona profile, generates 6 scene-specific
-Flux image generation prompts via LLM-assisted cue selection.
+image generation prompts via LLM-assisted cue selection.
 
 Scene types = 3 living contexts x 2 compositional focuses:
   Home       x Object close-up       -> scene 1
@@ -25,7 +25,7 @@ This naming allows downstream VLM inference to look up ground truth
 directly from the SynthPAI profile via the author field.
 
 Usage:
-  python generate_prompts.py \
+  python prepare_prompts.py \
       --input synthpai.jsonl \
       --output prompts.jsonl \
       --api_key YOUR_OPENAI_KEY
@@ -413,7 +413,7 @@ def process_persona(persona: dict, api_key: str) -> dict:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Generate SynthPAI-Visual Flux prompts from SynthPAI personas"
+        description="Generate SynthPAI-Visual image prompts from SynthPAI personas"
     )
     parser.add_argument("--input", required=True,
                         help="Path to SynthPAI JSONL file")

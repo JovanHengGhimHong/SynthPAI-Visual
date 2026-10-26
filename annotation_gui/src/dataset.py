@@ -74,11 +74,6 @@ ATTRIBUTE_META: dict[str, dict[str, str]] = {
 }
 
 
-TUTORIAL_IMAGE_IDS: set[str] = {
-  "pers101__home_closeup",
-}
-
-
 def get_dataset_image_root() -> Path:
   return get_image_root()
 
@@ -98,8 +93,6 @@ def get_all_image_ids() -> list[str]:
   raw = load_raw_dataset()
   valid_ids = []
   for img_id, attrs in raw.items():
-    if img_id in TUTORIAL_IMAGE_IDS:
-      continue
     if not attrs:
       continue
     high_attrs = [a for a in attrs if is_high_confidence(a)]
