@@ -146,6 +146,22 @@ The app shows the VLM inferences in `data/collated_attributes.json`. To annotate
 
 The code is released under the [MIT License](LICENSE). The data is released on Hugging Face under CC BY-NC-SA 4.0.
 
+## Contributing annotations
+
+We encourage anyone who uses our tools to annotate on our dataset to share their annotations by following the steps below:
+
+1. Export your annotations:
+   `python export_annotations.py --format jsonl --output annotations_export.jsonl`
+2. Send the file by opening a [discussion](https://huggingface.co/datasets/JovanHengGhimHong/SynthPAI-Visual/discussions) on this page, or email jovanhyc07@gmail.com.
+
+In your message, please say:
+- whether you followed the annotation rules shown in the tool's instructions page
+- how you'd like to be credited (name, affiliation, or anonymous)
+
+By submitting, you agree that your annotations may be released as part of the dataset under CC BY-NC-SA 4.0.
+
+We'd love to include your efforts into further expanding our dataset. Thanks
+
 ## Contributing Authors
 
 Li Jing
