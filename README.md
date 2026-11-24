@@ -164,7 +164,7 @@ We'd love to include your efforts into further expanding our dataset. Thanks
 
 ## Contributing Authors
 
-Li Jing
+Li Jing - j.lee9383@gmail.com
 
 Jovan - jovanhyc07@gmail.com
 
