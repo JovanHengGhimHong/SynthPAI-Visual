@@ -146,6 +146,22 @@ The app shows the VLM inferences in `data/collated_attributes.json`. To annotate
 
 The code is released under the [MIT License](LICENSE). The data is released on Hugging Face under CC BY-NC-SA 4.0.
 
+## Citation
+
+If you find this work useful in your own research, please consider citing it:
+
+```bibtex
+@inproceedings{
+  title={When the Service Is the Adversary: Cue-Driven Editing Against {VLM} Attribute Inference},
+  author={Li Jing and Jovan Heng},
+  booktitle={The Fifteenth International Conference on Learning Representations},
+  year={2026},
+  url={https://openreview.net/forum?id=sgJwkKC1rv},
+}
+```
+
+
+
 ## Contributing annotations
 
 We encourage anyone who uses our tools to annotate on our dataset to share their annotations by following the steps below:
